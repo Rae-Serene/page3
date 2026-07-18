@@ -1,0 +1,705 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>筑牢夏日高温防护网</title>
+<meta name="description" content="高温天气下的急救知识与保障措施科普">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 热浪扭曲滤镜 SVG（隐藏） -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <filter id="heatWave" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.010 0.065"
+        numOctaves="2"
+        seed="3"
+        result="noise"
+      >
+        <animate
+          attributeName="baseFrequency"
+          values="0.010 0.065; 0.014 0.078; 0.008 0.058; 0.010 0.065"
+          dur="5s"
+          repeatCount="indefinite"
+        />
+      </feTurbulence>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="8"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+  </defs>
+</svg>
+
+<!-- 动态光斑背景 --><div class="animated-bg" id="animatedBg"><div class="bg-spot s1"></div><div class="bg-spot s2"></div><div class="bg-spot s3"></div><div class="bg-spot s4"></div><div class="bg-spot s5"></div><div class="bg-spot s6"></div><div class="bg-spot s7"></div></div>
+
+<!-- 右侧滚动导航 -->
+<nav class="scroll-nav" id="scrollNav">
+  <div class="scroll-nav-item" data-target="hero">
+    <div class="scroll-nav-dot"></div>
+    <span class="scroll-nav-label">筑牢夏日高温防护屏障</span>
+  </div>
+  <div class="scroll-nav-item" data-target="scene-collapse">
+    <div class="scroll-nav-dot"></div>
+    <span class="scroll-nav-label">急救科普</span>
+  </div>
+  <div class="scroll-nav-item" data-target="scene-mistakes">
+    <div class="scroll-nav-dot"></div>
+    <span class="scroll-nav-label">急救误区</span>
+  </div>
+  <div class="scroll-nav-item" data-target="scene-correct">
+    <div class="scroll-nav-dot"></div>
+    <span class="scroll-nav-label">正确急救步骤</span>
+  </div>
+  <div class="scroll-nav-item" data-target="scene-golden">
+    <div class="scroll-nav-dot"></div>
+    <span class="scroll-nav-label">黄金时间窗</span>
+  </div>
+  <div class="scroll-nav-item" data-target="act2-placeholder">
+    <div class="scroll-nav-dot"></div>
+    <span class="scroll-nav-label">保障科普</span>
+  </div>
+  <div class="scroll-nav-item" data-target="act3-placeholder">
+    <div class="scroll-nav-dot"></div>
+    <span class="scroll-nav-label">数据洞察</span>
+  </div>
+  <div class="scroll-nav-item" data-target="act4-placeholder">
+    <div class="scroll-nav-dot"></div>
+    <span class="scroll-nav-label">相关资源</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero has-video" id="hero" style="position:relative;">
+  <!-- 封面视频背景 -->
+  <video class="hero-video" src="assets/cover-bg.mp4" autoplay loop muted playsinline></video>
+  <!-- 鼠标悬停遮荫 -->
+  <div class="hero-shade" id="heroShade"></div>
+  <div class="hero-content">
+    <h1 class="hero-title fade-up delay-100">筑牢夏日高温防护屏障</h1>
+    <p class="hero-desc fade-up delay-200">极端高温天气频发，中暑与热射病风险骤升。<br>筑牢夏日高温防护屏障，从掌握正确的急救知识开始。</p>
+    <div class="fade-up delay-300">
+      <a href="#scene-collapse" class="btn btn-primary">开始体验</a>
+      <a href="#act2-placeholder" class="btn btn-outline">查看保障科普</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     第一幕：救护车之外的黄金时间窗口
+     ================================================================ -->
+
+<!-- ====== 场景1：眨眼转场 → 路人晕倒 ====== -->
+<section id="scene-collapse">
+  <div class="eyelid eyelid-top" id="eyelidTop"></div>
+  <div class="eyelid eyelid-bottom" id="eyelidBottom"></div>
+  <div class="blur-overlay" id="blurOverlay"></div>
+  <!-- 公园场景装饰 -->
+  <div class="scene-shrub s1"></div>
+  <div class="scene-shrub s2"></div>
+  <div class="scene-bench-silhouette">🪑</div>
+  <div class="collapse-scene" id="collapseScene">
+    <div class="scene-illustration"><img src="assets/boy_collapse.png" alt="中暑晕倒"></div>
+    <div class="scene-title">试想这样一个场景</div>
+    <p class="scene-text reveal-line">酷暑午后，公园河道边，一个路人因高温中暑突然晕倒。</p>
+    <div class="scene-question reveal-line">此时你会怎么做？</div>
+    <button class="btn btn-primary reveal-line" onclick="scrollToPhone()" style="background:var(--color-danger);border-radius:999px;"><svg class="btn-icon-phone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>拨打急救电话</button>
+    <p class="reveal-line" style="margin-top:1rem;font-size:0.85rem;color:var(--color-text-light);">点击按钮，模拟拨打 120</p>
+  </div>
+</section>
+
+<!-- ====== 场景2：手机拨号 120 ====== -->
+<section id="scene-phone">
+  <div class="phone-wrapper">
+    <p class="phone-hint"><span class="phone-hint-arrow"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v8M4 7l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 请在拨号盘上输入 <strong>120</strong>，然后点击拨打键</p>
+    <div class="phone-frame" id="phoneFrame">
+      <div class="phone-screen">
+        <!-- 状态栏 -->
+        <div class="phone-status-bar">
+          <span class="time">12:00</span>
+          <span class="phone-status-icons"><svg class="phone-signal" width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="9" width="3" height="3" rx="0.6" opacity="0.4"/><rect x="4.5" y="6" width="3" height="6" rx="0.6"/><rect x="9" y="3" width="3" height="9" rx="0.6"/><rect x="13.5" y="0" width="3" height="12" rx="0.6"/></svg><svg class="phone-battery" width="16" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="0" width="21" height="12" rx="2.5" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="2.5" width="14" height="7" rx="1" fill="currentColor"/><rect x="21.5" y="3.5" width="2.5" height="5" rx="1" fill="currentColor" opacity="0.5"/></svg></span>
+        </div>
+        <!-- 拨号显示 -->
+        <div class="phone-display">
+          <div class="phone-number" id="phoneDisplay"></div>
+          <div class="phone-label" id="phoneLabel">紧急电话</div>
+        </div>
+        <!-- 拨号盘 -->
+        <div class="phone-keypad">
+          <button class="phone-key" data-key="1">1</button>
+          <button class="phone-key" data-key="2">2<span class="key-sub">ABC</span></button>
+          <button class="phone-key" data-key="3">3<span class="key-sub">DEF</span></button>
+          <button class="phone-key" data-key="4">4<span class="key-sub">GHI</span></button>
+          <button class="phone-key" data-key="5">5<span class="key-sub">JKL</span></button>
+          <button class="phone-key" data-key="6">6<span class="key-sub">MNO</span></button>
+          <button class="phone-key" data-key="7">7<span class="key-sub">PQRS</span></button>
+          <button class="phone-key" data-key="8">8<span class="key-sub">TUV</span></button>
+          <button class="phone-key" data-key="9">9<span class="key-sub">WXYZ</span></button>
+        </div>
+        <!-- 底部行 -->
+        <div class="phone-bottom-row">
+          <button class="phone-key" data-key="*">*</button>
+          <button class="phone-key" data-key="0">0<span class="key-sub">+</span></button>
+          <button class="phone-key" data-key="#">#</button>
+        </div>
+        <!-- 拨打 & 删除 -->
+        <div style="display:flex;justify-content:center;gap:20px;padding:8px 18px 12px;">
+          <button class="phone-key key-call" id="btnCall" disabled>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </button>
+          <button class="phone-key key-delete" id="btnDelete">⌫</button>
+        </div>
+        <!-- 底部 Tab 栏 -->
+        <div class="phone-tab-bar">
+          <div class="phone-tab active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>拨号</span>
+          </div>
+          <div class="phone-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/><circle cx="12" cy="12" r="10"/></svg>
+            <span>通讯录</span>
+          </div>
+          <div class="phone-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>最近通话</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-call-success" id="callSuccess">
+      <div class="check-icon"><svg class="check-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 17 13 24 26 8"/></svg></div>
+      <h3>120 已拨通</h3>
+      <p>谢谢你的善意施救。但要真正帮助到这个因高温陷入生命危险的路人，仅仅拨打电话还远远不够。</p>
+      <button class="btn btn-primary" onclick="scrollToWarning()">了解为什么 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 场景3：致谢与警告 → 急救误区 ====== -->
+<section id="scene-warning">
+
+  <!-- 时钟背景 -->
+  <svg class="warning-clock" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+    <circle class="clock-face" cx="190" cy="190" r="175"/>
+    <!-- 刻度和数字 -->
+    <g class="clock-num" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="#5D4037">
+      <text x="190" y="42">12</text><text x="190" y="338">6</text>
+      <text x="317" y="190">3</text><text x="63" y="190">9</text>
+      <text x="280" y="72">1</text><text x="317" y="140">2</text>
+      <text x="280" y="308">5</text><text x="317" y="240">4</text>
+      <text x="100" y="72">11</text><text x="63" y="140">10</text>
+      <text x="100" y="308">7</text><text x="63" y="240">8</text>
+    </g>
+    <!-- 时针 -->
+    <rect class="hour-hand" x="185" y="95" width="10" height="85" rx="4"/>
+    <!-- 分针 -->
+    <rect class="minute-hand" x="187" y="55" width="6" height="125" rx="3"/>
+    <!-- 秒针 -->
+    <rect class="second-hand" x="189" y="35" width="2" height="145" rx="1"/>
+    <!-- 中心圆 -->
+    <circle cx="190" cy="190" r="8" fill="#5D4037"/>
+  </svg>
+
+  <div class="warning-content">
+    <div class="step-num">01</div>
+    <h2>过往的种种案例告诉我们一个残酷的现实</h2>
+    <p class="highlight-text">诸多高温致死悲剧的重要原因，是在等待过程中<strong>错失了急救的黄金时间窗</strong>或<strong>使用了失当的急救方法</strong>。</p>
+    <p style="opacity:0.85; max-width:600px; line-height:1.9; margin-bottom:2rem;">
+      拨通急救电话后，你在医生指导下，判断路人极可能是<strong>热射病</strong>患者。<br>
+      热射病属致命重症中暑，情况紧急，他需要你的帮助。
+    </p>
+
+    <div class="study-section">
+      <div class="book-wrapper" id="bookGuide" onclick="openBook()">
+        <div class="book-3d-wrap">
+          <svg class="book-3d-scene" id="bookSvg" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+            <!-- 书脊 -->
+            <rect x="42" y="4" width="5" height="110" rx="2" fill="#5A1E1E"/>
+
+            <!-- 底层纸堆（右侧未翻页的页面堆叠，显示闭合状态） -->
+            <rect x="48" y="6" width="98" height="106" rx="2" fill="#F5F1EB" stroke="#E6E3DC" stroke-width="0.3"/>
+
+            <!-- 第8层（最底页） -->
+            <g class="flip-group pg-flip-8" style="transform-origin:47px center">
+              <rect class="page-face" x="48" y="6" width="98" height="106" rx="1"/>
+            </g>
+            <g class="flip-group pg-flip-7" style="transform-origin:47px center">
+              <rect class="page-face-alt" x="48" y="6" width="98" height="106" rx="1"/>
+            </g>
+            <g class="flip-group pg-flip-6" style="transform-origin:47px center">
+              <rect class="page-face" x="48" y="6" width="98" height="106" rx="1"/>
+            </g>
+            <g class="flip-group pg-flip-5" style="transform-origin:47px center">
+              <rect class="page-face-alt" x="48" y="6" width="98" height="106" rx="1"/>
+            </g>
+            <g class="flip-group pg-flip-4" style="transform-origin:47px center">
+              <rect class="page-face" x="48" y="6" width="98" height="106" rx="1"/>
+            </g>
+            <g class="flip-group pg-flip-3" style="transform-origin:47px center">
+              <rect class="page-face-alt" x="48" y="6" width="98" height="106" rx="1"/>
+            </g>
+            <g class="flip-group pg-flip-2" style="transform-origin:47px center">
+              <rect class="page-face" x="48" y="6" width="98" height="106" rx="1"/>
+            </g>
+            <g class="flip-group pg-flip-1" style="transform-origin:47px center">
+              <rect class="page-face-alt" x="48" y="6" width="98" height="106" rx="1"/>
+            </g>
+
+            <!-- 封面层（最顶层） -->
+            <g class="flip-group cover-flip" style="transform-origin:47px center">
+              <rect x="48" y="4" width="94" height="110" rx="4" fill="#7B2828" stroke="#FFF" stroke-width="1.8"/>
+              <rect x="56" y="12" width="78" height="94" rx="2" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+              <text x="95" y="50" text-anchor="middle" fill="#FFF" font-size="12" font-weight="900" letter-spacing="3" style="font-family:'PingFang SC','Microsoft YaHei',sans-serif">急救指南</text>
+              <line x1="66" y1="62" x2="124" y2="62" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+              <text x="95" y="80" text-anchor="middle" fill="rgba(255,255,255,0.42)" font-size="5.5" font-weight="400" letter-spacing="2" style="font-family:'PingFang SC','Microsoft YaHei',sans-serif">FIRST AID GUIDE</text>
+            </g>
+
+            <!-- 纸张侧边堆叠（封面右边缘露出多层白纸） -->
+            <rect x="42" y="6" width="6" height="106" rx="1" fill="#FAF9F6" stroke="#E0DDD5" stroke-width="0.4" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="book-shadow"></div>
+        <span class="book-hint">点击书本，开启急救学习</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ====== 急救误区 / 3D 磨砂玻璃卡片轮播 ====== -->
+<section id="scene-mistakes">
+  <div class="container">
+    <p class="section-label fade-up">急救误区</p>
+    <h2 class="section-title fade-up delay-100">左右滑动卡片，识别这些致命错误做法</h2>
+    <p class="section-desc fade-up delay-100">点击卡片或使用箭头浏览，最后一张汇总了正确的急救处理方式</p>
+
+    <div class="carousel-stage" id="carouselStage">
+      <button class="carousel-arrow prev" id="carouselPrev" aria-label="上一张">◂</button>
+      <button class="carousel-arrow next" id="carouselNext" aria-label="下一张">▸</button>
+      <div class="carousel-track" id="carouselTrack">
+        <!-- Card 1: 酒精浴、冰水浴、灌冰水 -->
+        <div class="carousel-card wrong-card" data-offset="0">
+          <div class="carousel-illo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="32" y="48" width="36" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="illo-bath"/>
+              <path d="M36 54 L40 54 L40 82 L36 82 Z" fill="rgba(91,155,213,0.25)" class="illo-water" rx="1"/>
+              <path d="M44 54 L48 54 L48 82 L44 82 Z" fill="rgba(91,155,213,0.3)" class="illo-water" rx="1"/>
+              <path d="M52 54 L56 54 L56 82 L52 82 Z" fill="rgba(91,155,213,0.22)" class="illo-water" rx="1"/>
+              <circle cx="62" cy="34" r="9" fill="none" stroke="currentColor" stroke-width="2" class="illo-sun"/>
+              <line x1="62" y1="22" x2="62" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-ray"/>
+              <line x1="62" y1="50" x2="62" y2="54" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-ray"/>
+              <line x1="50" y1="34" x2="46" y2="34" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-ray"/>
+              <line x1="74" y1="34" x2="78" y2="34" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-ray"/>
+              <line x1="54" y1="26" x2="51" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-ray"/>
+              <line x1="70" y1="42" x2="73" y2="45" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-ray"/>
+              <line x1="70" y1="26" x2="73" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-ray"/>
+              <line x1="54" y1="42" x2="51" y2="45" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-ray"/>
+              <line x1="36" y1="70" x2="62" y2="70" stroke="var(--color-danger)" stroke-width="2.5" stroke-linecap="round" class="illo-cross-line"/>
+              <line x1="62" y1="70" x2="56" y2="64" stroke="var(--color-danger)" stroke-width="2.5" stroke-linecap="round" class="illo-cross-line2"/>
+            </svg>
+          </div>
+          <span class="carousel-badge">错误做法</span>
+          <div class="carousel-title">酒精浴、冰水浴、灌冰水</div>
+          <div class="carousel-desc">极端温度刺激可引发血管剧烈收缩或寒战，反而阻碍核心散热。</div>
+          <div class="carousel-hint">应采用凉水喷淋 + 风扇蒸发散热</div>
+        </div>
+        <!-- Card 2: 昏迷意识不清时喂水喂食 -->
+        <div class="carousel-card wrong-card" data-offset="1">
+          <div class="carousel-illo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="38" r="18" fill="none" stroke="currentColor" stroke-width="2" class="illo-head"/>
+              <path d="M36 28 Q38 22 44 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="illo-eyes-closed"/>
+              <path d="M56 28 Q62 22 64 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="illo-eyes-closed"/>
+              <ellipse cx="50" cy="42" rx="3" ry="2" fill="currentColor" class="illo-mouth" opacity="0.5"/>
+              <path d="M44 60 L44 82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M56 60 L56 82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <rect x="36" y="68" width="8" height="12" rx="2" fill="none" stroke="var(--color-danger)" stroke-width="2" class="illo-bottle"/>
+              <line x1="40" y1="65" x2="40" y2="58" stroke="var(--color-danger)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="42" cy="54" r="2.5" fill="rgba(91,155,213,0.5)" class="illo-drop drop1"/>
+              <circle cx="38" cy="48" r="2" fill="rgba(91,155,213,0.5)" class="illo-drop drop2"/>
+              <line x1="32" y1="50" x2="52" y2="74" stroke="var(--color-danger)" stroke-width="2.8" stroke-linecap="round" class="illo-forbid"/>
+            </svg>
+          </div>
+          <span class="carousel-badge">错误做法</span>
+          <div class="carousel-title">昏迷意识不清时喂水喂食</div>
+          <div class="carousel-desc">患者吞咽反射消失，强行喂水极易导致呛咳窒息。</div>
+          <div class="carousel-hint">意识清醒才可少量补充淡盐水</div>
+        </div>
+        <!-- Card 3: 服用退烧药 -->
+        <div class="carousel-card wrong-card" data-offset="2">
+          <div class="carousel-illo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="38" y="28" width="10" height="24" rx="5" fill="rgba(255,152,0,0.25)" stroke="currentColor" stroke-width="2" class="illo-pill pill1"/>
+              <rect x="52" y="34" width="10" height="24" rx="5" fill="rgba(211,47,47,0.2)" stroke="currentColor" stroke-width="2" class="illo-pill pill2"/>
+              <line x1="43" y1="40" x2="43" y2="46" stroke="currentColor" stroke-width="1" stroke-linecap="round" class="illo-pill-line"/>
+              <line x1="57" y1="46" x2="57" y2="52" stroke="currentColor" stroke-width="1" stroke-linecap="round" class="illo-pill-line"/>
+              <path d="M28 68 L72 68" stroke="var(--color-danger)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 4" class="illo-divider"/>
+              <text x="50" y="86" text-anchor="middle" font-size="10" fill="currentColor" font-weight="700" opacity="0.6">≠</text>
+              <circle cx="50" cy="58" r="3" fill="var(--color-danger)" opacity="0.6" class="illo-dot-pulse"/>
+            </svg>
+          </div>
+          <span class="carousel-badge">错误做法</span>
+          <div class="carousel-title">服用退烧药</div>
+          <div class="carousel-desc">热射病是散热机制失效，不同于发烧。退烧药不仅无效，还有肝肾损害风险。</div>
+          <div class="carousel-hint">热射病 ≠ 发烧，退烧药无效且危险</div>
+        </div>
+        <!-- Card 4: 掐人中 -->
+        <div class="carousel-card wrong-card" data-offset="3">
+          <div class="carousel-illo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="30" r="16" fill="none" stroke="currentColor" stroke-width="2" class="illo-head2"/>
+              <path d="M44 24 Q46 20 50 22 Q54 20 56 24" fill="none" stroke="currentColor" stroke-width="1.2" class="illo-eyebrow"/>
+              <circle cx="45" cy="32" r="1.8" fill="currentColor" class="illo-eye" opacity="0.6"/>
+              <circle cx="55" cy="32" r="1.8" fill="currentColor" class="illo-eye" opacity="0.6"/>
+              <ellipse cx="50" cy="38" rx="4" ry="3" fill="none" stroke="currentColor" stroke-width="1.2" class="illo-mouth2"/>
+              <path d="M46 22 L54 22" stroke="var(--color-danger)" stroke-width="2.2" stroke-linecap="round" class="illo-pinch-line"/>
+              <circle cx="48" cy="50" r="4" fill="rgba(211,47,47,0.15)" stroke="var(--color-danger)" stroke-width="1.8" class="illo-finger finger1"/>
+              <circle cx="54" cy="50" r="4" fill="rgba(211,47,47,0.15)" stroke="var(--color-danger)" stroke-width="1.8" class="illo-finger finger2"/>
+              <path d="M48 54 L48 72" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+              <path d="M54 54 L54 72" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+              <line x1="30" y1="62" x2="70" y2="62" stroke="var(--color-danger)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 3" class="illo-question"/>
+            </svg>
+          </div>
+          <span class="carousel-badge">错误做法</span>
+          <div class="carousel-title">掐人中</div>
+          <div class="carousel-desc">没有科学依据的民间做法，无法改善患者状况，延误正确救治时机。</div>
+          <div class="carousel-hint">无急救效果，可能延误正确救治</div>
+        </div>
+        <!-- Card 5: 捂汗 -->
+        <div class="carousel-card wrong-card" data-offset="-3">
+          <div class="carousel-illo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M28 52 Q32 40 38 44 Q42 36 50 38 Q58 36 62 44 Q68 40 72 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="illo-blanket"/>
+              <path d="M30 54 L30 78 L70 78 L70 54" fill="rgba(211,47,47,0.12)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="illo-blanket-body"/>
+              <path d="M38 78 L38 82 L62 82 L62 78" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M36 56 L36 62" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.4" class="illo-stitch"/>
+              <path d="M44 56 L44 62" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.4" class="illo-stitch"/>
+              <path d="M56 56 L56 62" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.4" class="illo-stitch"/>
+              <path d="M64 56 L64 62" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.4" class="illo-stitch"/>
+              <path d="M50 70 Q44 64 50 58 Q56 64 50 70" fill="rgba(255,152,0,0.3)" stroke="var(--color-danger)" stroke-width="1.5" stroke-linecap="round" class="illo-heat"/>
+              <path d="M38 26 Q42 18 46 26" fill="none" stroke="rgba(255,152,0,0.45)" stroke-width="1.5" stroke-linecap="round" class="illo-steam steam1"/>
+              <path d="M54 24 Q58 16 62 24" fill="none" stroke="rgba(255,152,0,0.35)" stroke-width="1.5" stroke-linecap="round" class="illo-steam steam2"/>
+              <path d="M46 22 Q50 14 54 22" fill="none" stroke="rgba(255,152,0,0.28)" stroke-width="1.5" stroke-linecap="round" class="illo-steam steam3"/>
+            </svg>
+          </div>
+          <span class="carousel-badge">错误做法</span>
+          <div class="carousel-title">捂汗</div>
+          <div class="carousel-desc">包裹身体阻绝散热通路，核心体温持续升高，加速脑损伤与多器官衰竭。</div>
+          <div class="carousel-hint">阻碍散热，加速脑损伤</div>
+        </div>
+        <!-- Card 6 (末卡): 正确处理汇总 -->
+        <div class="carousel-card last-card" data-offset="-2">
+          <div class="carousel-illo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="var(--color-safe)" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.3" class="illo-ring"/>
+              <circle cx="50" cy="50" r="28" fill="none" stroke="var(--color-safe)" stroke-width="1.8" opacity="0.18" class="illo-ring-inner"/>
+              <path d="M50 22 L50 38" stroke="var(--color-safe)" stroke-width="2.8" stroke-linecap="round" class="illo-needle"/>
+              <path d="M50 62 L50 78" stroke="var(--color-safe)" stroke-width="2.8" stroke-linecap="round" class="illo-needle"/>
+              <path d="M22 50 L38 50" stroke="var(--color-safe)" stroke-width="2.8" stroke-linecap="round" class="illo-needle"/>
+              <path d="M62 50 L78 50" stroke="var(--color-safe)" stroke-width="2.8" stroke-linecap="round" class="illo-needle"/>
+              <circle cx="50" cy="50" r="10" fill="rgba(46,125,50,0.12)" stroke="var(--color-safe)" stroke-width="2.2" class="illo-center"/>
+              <path d="M46 51 L49 54 L55 47" stroke="var(--color-safe)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="illo-check"/>
+            </svg>
+          </div>
+          <span class="carousel-badge">正确处理</span>
+          <div class="carousel-title">记住这五步，关键时刻能救命</div>
+          <div class="carousel-desc" style="text-align:left">
+            ① 转移至阴凉通风处，脱去束缚衣物<br>
+            ② 凉水喷淋全身 + 风扇蒸发散热<br>
+            ③ 重点冷敷颈侧、腋下、腹股沟<br>
+            ④ 意识清醒时少量补充淡盐水<br>
+            ⑤ 转运途中不中断物理降温
+          </div>
+          <div class="carousel-hint" style="border-color:rgba(46,125,50,0.12);color:var(--color-safe);font-weight:600;">📞 全程保持120通话等待送医</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-dots">
+      <span class="carousel-dot active" data-index="0"></span>
+      <span class="carousel-dot" data-index="1"></span>
+      <span class="carousel-dot" data-index="2"></span>
+      <span class="carousel-dot" data-index="3"></span>
+      <span class="carousel-dot" data-index="4"></span>
+      <span class="carousel-dot last-dot" data-index="5"></span>
+    </div>
+
+    <div class="quiz-success" id="quizSuccess">
+      <span class="success-icon">🎉</span>
+      <h3>全部错误都已了解！</h3>
+      <p>你已浏览完所有常见急救误区，最后一页汇总了正确处理方法。现在进入系统化的急救步骤学习吧。</p>
+      <button class="btn-next-section" onclick="document.getElementById('scene-correct').scrollIntoView({behavior:'smooth'})">进入正确急救步骤 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 场景4：正确急救步骤（滚动逐项点亮） ====== -->
+<section id="scene-correct">
+  <div class="container">
+    <p class="section-label fade-up">正确急救</p>
+    <h2 class="section-title fade-up delay-100">现场处置需同步开展转运与持续降温</h2>
+    <p class="section-desc fade-up delay-100">请向下滚动，逐步学习正确的急救措施</p>
+    <div class="steps-list">
+      <div class="step-item" data-step="1">
+        <div class="step-circle">1</div>
+        <div class="step-body">
+          <div class="step-num-text">STEP 1</div>
+          <div class="step-title">转移至阴凉通风处</div>
+          <div class="step-desc">第一时间将患者转移至阴凉通风区域，脱去束缚衣物。</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="2">
+        <div class="step-circle">2</div>
+        <div class="step-body">
+          <div class="step-num-text">STEP 2</div>
+          <div class="step-title">凉水喷淋 + 风扇蒸发散热</div>
+          <div class="step-desc">以凉水喷淋全身，配合风扇加速蒸发散热。这是最快速有效的降温方式。</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="3">
+        <div class="step-circle">3</div>
+        <div class="step-body">
+          <div class="step-num-text">STEP 3</div>
+          <div class="step-title">重点冷敷大血管处</div>
+          <div class="step-desc">重点冷敷颈侧、腋下、腹股沟等大血管经过处，加速核心降温。</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="4">
+        <div class="step-circle">4</div>
+        <div class="step-body">
+          <div class="step-num-text">STEP 4</div>
+          <div class="step-title">意识清醒时补充淡盐水</div>
+          <div class="step-desc">患者意识清醒可少量补充淡盐水。意识不清则禁止喂水，防止呛咳窒息。</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="5">
+        <div class="step-circle">5</div>
+        <div class="step-body">
+          <div class="step-num-text">STEP 5</div>
+          <div class="step-title">全程拨打120等待送医</div>
+          <div class="step-desc">保持与急救中心的通话，按医生指导持续施救，直至专业医护人员到达。</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="6">
+        <div class="step-circle">6</div>
+        <div class="step-body">
+          <div class="step-num-text">STEP 6</div>
+          <div class="step-title">转运途中不中断物理降温</div>
+          <div class="step-desc">转运途中不可中断物理降温，持续用湿毛巾冷敷，保持风扇通风。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 场景5：黄金时间窗 ====== -->
+<section id="scene-golden">
+  <div class="container">
+    <p class="section-label fade-up">黄金时间窗</p>
+    <h2 class="section-title fade-up delay-100">每一分钟，都是与死神赛跑的关键窗口</h2>
+    <p class="section-desc fade-up delay-100">依据《中国热射病诊断与治疗指南（2025版）》，热射病发病后的降温速度直接决定患者生死。</p>
+    <div class="golden-timeline">
+      <div class="golden-block urgent fade-up">
+        <div class="golden-time">30<span style="font-size:1.5rem;">分钟</span></div>
+        <div class="golden-unit">救治黄金窗口</div>
+        <div class="golden-title">降温干预每延迟半小时</div>
+        <div class="golden-desc">患者病死率显著上升。在急救人员抵达前的每一分钟，普通人的正确施救都可能挽救一条生命。</div>
+      </div>
+      <div class="golden-block fade-up delay-200">
+        <div class="golden-time">2<span style="font-size:1.5rem;">小时</span></div>
+        <div class="golden-unit">核心降温时限</div>
+        <div class="golden-title">若两小时内未能降至</div>
+        <div class="golden-desc">核心体温未能降至<strong>38.5°C</strong>以下，死亡率将大幅升高。急救不全是医生的责任——每一个普通人掌握了正确的降温方法，都有可能挽救一条生命。</div>
+      </div>
+    </div>
+    <p class="golden-source fade-up delay-300">参考来源：《中国热射病诊断与治疗指南（2025版）》</p>
+  </div>
+</section>
+
+<!-- ====== 第一幕结束过渡 ====== -->
+<div class="wave-divider" style="background:var(--color-primary-dark);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;width:100%;">
+    <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="var(--color-primary-dark)"/>
+  </svg>
+</div>
+<div class="act-divider" id="act1-end">
+  <div class="act-label">第一幕 · 完</div>
+  <h3>在你的认真学习与正确施救下，医院得以顺利开展对路人的救治工作。</h3>
+  <p>但故事远没有结束。镜头从医院急诊室缓缓切换到街头 —— 熟悉的街道之上，太阳依然高悬。</p>
+</div>
+
+<!-- 第二幕开始波浪 -->
+<div class="wave-divider" style="background:var(--color-bg);transform:rotate(180deg);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;width:100%;">
+    <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="var(--color-primary-dark)"/>
+  </svg>
+</div>
+
+<!-- ================================================================
+     第二幕：高温下的保障与制度
+     ================================================================ -->
+
+<section class="featured" id="act2-placeholder">
+  <div class="container">
+    <p class="section-label fade-up">Part 02</p>
+    <div class="featured-content fade-up delay-100">
+      <h2>活下来之后，仍未结束的高温日常</h2>
+      <p>高温不仅是一时的"烤验"，更是对劳动者权益、城市基础设施与公共卫生体系的持续性挑战。从津贴标准到避暑设施，从劳动者保护到制度落实，每一环都值得关注。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="act2-detail">
+  <div class="container">
+    <div class="content-block">
+      <div class="content-block-inner">
+        <div class="content-text fade-up">
+          <h3>高温津贴地图</h3>
+          <p>我国目前已有高温津贴制度——这是对户外劳动者最基本的制度性保障之一。但不同地区之间，津贴标准的差异远比想象中更大。</p>
+          <p>从沿海到内陆，从南方到北方，一张高温津贴地图折射出的不只是数字的差距，更是制度覆盖的不均衡。</p>
+        </div>
+        <div class="content-visual vis-iframe fade-up delay-200">
+          <iframe src="https://heatwave-hjb4.vercel.app/china_heatmap.html" width="100%" height="440" frameborder="0" scrolling="no" allowfullscreen loading="lazy" title="全国高温津贴地图"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="content-block">
+      <div class="content-block-inner reverse">
+        <div class="content-text fade-up">
+          <h3>烈日之下的8400万户外劳动者</h3>
+          <p>截至2024年，我国新就业形态劳动者已超过8400万人。其中外卖骑手约1200万，快递员约400万，网约车司机超过700万。他们是热射病最高风险的人群。</p>
+        </div>
+        <div class="content-visual fade-up delay-200">
+          <div class="viz-donut-3d">
+            <div class="donut-wrap">
+              <svg class="donut-svg" viewBox="0 0 200 200">
+                <!-- 外环：外卖骑手 -->
+                <circle cx="100" cy="100" r="78" stroke="rgba(201,99,56,0.08)" class="donut-bg-ring" stroke-width="12" />
+                <circle cx="100" cy="100" r="78" stroke="var(--color-primary)" class="donut-arc arc-outer" stroke-width="12" transform="rotate(-90 100 100)" />
+                <!-- 中环：网约车司机 -->
+                <circle cx="100" cy="100" r="54" stroke="rgba(211,47,47,0.07)" class="donut-bg-ring" stroke-width="12" />
+                <circle cx="100" cy="100" r="54" stroke="var(--color-danger)" class="donut-arc arc-mid" stroke-width="12" transform="rotate(-90 100 100)" />
+                <!-- 内环：快递员 -->
+                <circle cx="100" cy="100" r="30" stroke="rgba(240,168,85,0.1)" class="donut-bg-ring" stroke-width="12" />
+                <circle cx="100" cy="100" r="30" stroke="var(--color-accent)" class="donut-arc arc-inner" stroke-width="12" transform="rotate(-90 100 100)" />
+              </svg>
+              <div class="donut-center">
+                <div class="donut-big">8,400<em>万</em></div>
+                <div class="donut-sub">户外劳动者</div>
+              </div>
+            </div>
+            <div class="donut-labels">
+              <div class="dl-item" style="--dl-clr:var(--color-primary)"><span class="dl-dot"></span> 外卖骑手 <strong>1,200万</strong></div>
+              <div class="dl-item" style="--dl-clr:var(--color-danger)"><span class="dl-dot"></span> 网约车司机 <strong>700万</strong></div>
+              <div class="dl-item" style="--dl-clr:var(--color-accent)"><span class="dl-dot"></span> 快递员 <strong>400万</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="content-block" id="act3-placeholder">
+      <div class="content-block-inner">
+        <div class="content-text fade-up">
+          <h3>城市需要多少个避暑点？</h3>
+          <p>截至2024年，全国工会驿站达到18.42万个。但面对8400万户外劳动者，平均每个驿站需要服务456人，每天实际覆盖率不足4%。</p>
+        </div>
+        <div class="content-visual fade-up delay-200">
+          <div class="viz-balance">
+            <div class="balance-scale">
+              <svg class="balance-svg" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- 中心固定支点三角 -->
+                <polygon class="balance-pivot-svg" points="180,115 170,135 190,135" fill="#a0a0a0" />
+                <!-- 旋转组：横梁 + 链条 + 秤盘 -->
+                <g class="balance-beam-group">
+                  <!-- 横梁 -->
+                  <line class="balance-beam-svg" x1="52" y1="115" x2="308" y2="115" stroke="#bdbdbd" stroke-width="7" stroke-linecap="round" />
+                  <!-- 左链条（驿站 - 轻） -->
+                  <line x1="52" y1="115" x2="52" y2="150" stroke="#d0d0d0" stroke-width="1.8" />
+                  <!-- 右链条（劳动者 - 重） -->
+                  <line x1="308" y1="115" x2="308" y2="150" stroke="#d0d0d0" stroke-width="1.8" />
+                  <!-- 左秤盘：驿站（绿色调） -->
+                  <rect class="balance-pan-rect" x="14" y="150" width="76" height="38" rx="8" fill="rgba(255,255,255,0.9)" stroke="#81c784" stroke-width="1.5" />
+                  <text x="52" y="168" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="#888">驿站</text>
+                  <text x="52" y="182" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700" fill="#333">18.42<tspan font-size="8" font-weight="400" fill="#666">万</tspan></text>
+                  <!-- 右秤盘：劳动者（红色调） -->
+                  <rect class="balance-pan-rect" x="270" y="150" width="76" height="38" rx="8" fill="rgba(255,255,255,0.9)" stroke="#ef9a9a" stroke-width="1.5" />
+                  <text x="308" y="168" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="#888">劳动者</text>
+                  <text x="308" y="182" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700" fill="#333">8,400<tspan font-size="8" font-weight="400" fill="#666">万</tspan></text>
+                </g>
+              </svg>
+            </div>
+            <div class="balance-stat">
+              <span class="balance-stat-num">456</span>
+              <span class="balance-stat-unit">人 / 站</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="viz-section" id="act4-placeholder">
+  <div class="container">
+    <p class="section-label fade-up">Part 04</p>
+    <h2 class="section-title fade-up delay-100">相关资源与参考</h2>
+    <div class="link-list" style="margin-top:2rem;">
+      <a href="#" class="link-card fade-up"><h4>国家卫健委</h4><p>高温中暑预防与应急处置指南</p></a>
+      <a href="#" class="link-card fade-up delay-100"><h4>中国气象局</h4><p>高温预警信号标准与发布规范</p></a>
+      <a href="#" class="link-card fade-up delay-200"><h4>中国红十字会</h4><p>急救培训与科普教育资源</p></a>
+      <a href="#" class="link-card fade-up delay-300"><h4>应急管理部</h4><p>极端天气应急响应与自救指南</p></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本项目</h4>
+        <p>本项目为数据新闻专题，聚焦高温天气下的急救知识与保障科普。内容仅供参考，紧急情况请拨打120。</p>
+      </div>
+      <div class="footer-col">
+        <h4>内容导航</h4>
+        <a href="#scene-collapse">高温急救</a>
+        <a href="#act2-placeholder">保障科普</a>
+        <a href="#act3-placeholder">数据洞察</a>
+        <a href="#act4-placeholder">相关资源</a>
+      </div>
+      <div class="footer-col">
+        <h4>参考来源</h4>
+        <a href="#">国家卫健委</a>
+        <a href="#">中国气象局</a>
+        <a href="#">世界卫生组织</a>
+        <a href="#">中国红十字会</a>
+      </div>
+      <div class="footer-col">
+        <h4>联系方式</h4>
+        <a href="#">关于我们</a>
+        <a href="#">数据说明</a>
+        <a href="#">免责声明</a>
+        <a href="#">隐私政策</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 高温"烤"验数据新闻项目</span>
+      <span><a href="#">回到顶部 ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+<script src="main.js" defer></script>
+
+</body>
+</html>
